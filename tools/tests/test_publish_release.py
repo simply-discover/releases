@@ -76,6 +76,15 @@ class PublishTool(unittest.TestCase):
                 self.assertIn(opt, r.stderr)
                 self.assertEqual(self.written(), [])
 
+    def test_dotnet_without_any_v2_detail_writes_version_1_as_before_v2(self):
+        # The release job that predates v2 (Releases/dotnet-app on JV9) passes none of the v2 options: it must keep publishing.
+        r = self.run_tool(*self.dotnet_args(version="8.7.2", drop=["--rank", "--database-changes", "--downtime-minutes"]))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        m = self.manifest(version="8.7.2")
+        jsonschema.validate(m, json.load(open(REPO / "schema/release-manifest.v1.schema.json")))
+        self.assertEqual(m["schemaVersion"], 1)
+        self.assertEqual(set(m), {"schemaVersion", "product", "version", "releasedAt", "images", "releaseNotes"})
+
     def test_four_highlights_refused(self):
         r = self.run_tool(*self.dotnet_args(), *sum((["--highlight", h] for h in "abcd"), []))
         self.assertNotEqual(r.returncode, 0)

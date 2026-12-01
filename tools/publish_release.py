@@ -57,7 +57,11 @@ def main():
     a = ap.parse_args()
 
     if not SEMVER.match(a.version): sys.exit(f"ERROR: version {a.version!r} is not SemVer")
-    v2 = a.product == "dotnet-app"
+    # A dotnet-app release is written in schema v2 when the release job passes the v2 details (--rank and the rest);
+    # without any of them it is written in v1, exactly as before v2 existed, so a release job that predates v2 keeps
+    # publishing. The Update service offers only v2 releases.
+    used = [o for o in V2_OPTIONS if getattr(a, o) not in (None, False, [])]
+    v2 = a.product == "dotnet-app" and bool(used)
     if v2:
         if not V2_VERSION.match(a.version): sys.exit(f"ERROR: dotnet-app version {a.version!r} must be X.Y.Z or X.Y.Z-beta.N")
         for opt, flag in (("rank", "--rank"), ("database_changes", "--database-changes"), ("downtime_minutes", "--downtime-minutes")):
@@ -77,8 +81,7 @@ def main():
         if a.database_changes != "none" and not migrations:
             sys.exit(f"ERROR: --database-changes {a.database_changes} needs --migrations <classification.json> naming at least one migration")
     else:
-        used = [o for o in V2_OPTIONS if getattr(a, o) not in (None, False, [])]
-        if used: sys.exit(f"ERROR: {', '.join('--' + o.replace('_', '-') for o in used)} apply to dotnet-app only")
+        if used and a.product != "dotnet-app": sys.exit(f"ERROR: {', '.join('--' + o.replace('_', '-') for o in used)} apply to dotnet-app only")
     tag = f"{a.product}/{a.version}"
     base = pathlib.Path(a.product) / "versions"
     mf, md = base / f"{a.version}.json", base / f"{a.version}.md"

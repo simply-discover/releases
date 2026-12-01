@@ -30,7 +30,10 @@ Each product is released and versioned independently, in its own directory.
 
 ## Schema version 2 (dotnet-app)
 
-`dotnet-app` releases are written with `schemaVersion` 2. It has everything version 1 has, plus seven fields:
+`dotnet-app` releases are written with `schemaVersion` 2 when the release job gives the tool the v2 details
+(`--rank`, `--database-changes`, `--downtime-minutes`, and optionally the rest); without any of them a `dotnet-app`
+release is written in version 1 as before, and the Update service does not offer it. Version 2 has everything version 1
+has, plus seven fields:
 
 - `rank`: how big the release is, `patch`, `minor` or `major`.
 - `security`: true when the release carries a security fix.
