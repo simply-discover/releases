@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "product": "solr",
+  "version": "10.1.1",
+  "releasedAt": "2026-12-10T16:37:02Z",
+  "images": {
+    "solr": {
+      "registry": "sdmainacr.azurecr.io",
+      "repository": "sd-solr",
+      "tag": "10.1.1",
+      "digest": "sha256:1f79ff84acbae8950bdfe3b37cba137c0a02b78fa8997fbfbe6c81029205d9a1",
+      "sourceRevision": "90eeedbd1063dbdc86f6a39dced1d3a3af71b8d9"
+    }
+  },
+  "releaseNotes": "solr/versions/10.1.1.md"
+}
