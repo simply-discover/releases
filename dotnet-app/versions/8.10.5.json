@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "product": "dotnet-app",
+  "version": "8.10.5",
+  "releasedAt": "2026-12-22T11:18:26Z",
+  "images": {
+    "react": {
+      "registry": "sdmainacr.azurecr.io",
+      "repository": "react-app",
+      "tag": "8.10.5",
+      "digest": "sha256:2114d69a6e1eb1f58ba3c21ae5fe935694b50bd987df7f33a7ae50cb0518b02b",
+      "sourceRevision": "62cbe310db92ce50423bc505fd23333630c6cf57"
+    },
+    "server": {
+      "registry": "sdmainacr.azurecr.io",
+      "repository": "dotnet-app-server",
+      "tag": "8.10.5",
+      "digest": "sha256:33d5e680abe8b1daeafdd1d8a816696839bbb5ca062fbda93e61885cb5e30fe8",
+      "sourceRevision": "62cbe310db92ce50423bc505fd23333630c6cf57"
+    },
+    "worker": {
+      "registry": "sdmainacr.azurecr.io",
+      "repository": "dotnet-app-worker",
+      "tag": "8.10.5",
+      "digest": "sha256:064a5ea39158ef800a6bb688cac5eae459ecdf4e268408012304cc6be1aca192",
+      "sourceRevision": "62cbe310db92ce50423bc505fd23333630c6cf57"
+    }
+  },
+  "releaseNotes": "dotnet-app/versions/8.10.5.md"
+}
