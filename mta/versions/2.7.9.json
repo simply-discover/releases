@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "product": "mta",
+  "version": "2.7.9",
+  "releasedAt": "2026-12-24T15:31:52Z",
+  "images": {
+    "mta": {
+      "registry": "sdmainacr.azurecr.io",
+      "repository": "mta",
+      "tag": "2.7.9",
+      "digest": "sha256:43a8aab4bb093431b74f7243d3ac3a9a7f516bf7dd8e302039246fcff5d170bf",
+      "sourceRevision": "e688a918192f73ba55de5aee92af3d2716a0d169"
+    }
+  },
+  "releaseNotes": "mta/versions/2.7.9.md"
+}
